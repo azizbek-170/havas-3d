@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
     "index.html", "speech-check.html", "assistant.css", "assistant.mjs",
-    "autopilot.mjs", "order.mjs", "speech.mjs",
+    "autopilot.mjs", "order.mjs", "speech.mjs", "lite.mjs", "lite-scene.mjs",
 }
 RESOURCE_TYPES = {
     "brand": {".png", ".svg", ".woff", ".woff2", ".txt"},

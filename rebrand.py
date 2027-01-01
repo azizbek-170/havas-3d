@@ -51,20 +51,20 @@ def rename(text):
 
 def brand_string(text):
     translations = {
-        "Ansor AI": "Codify.uz",
-        "Ansor AI: ishlab chiquvchi va asoschilar": "Codify.uz",
-        "Ansor AI: разработчик и основатели": "Codify.uz",
-        "Ansor AI: the maker and its founders": "Codify.uz",
-        "Follow Ansor AI on Instagram (@ansor_ai.uz)": "Visit Codify.uz",
-        "Подписаться на Ansor AI в Instagram (@ansor_ai.uz)": "Перейти на Codify.uz",
-        "https://www.instagram.com/ansor_ai.uz/": "https://codify.uz/",
+        "Ansor AI": "",
+        "Ansor AI: ishlab chiquvchi va asoschilar": "",
+        "Ansor AI: разработчик и основатели": "",
+        "Ansor AI: the maker and its founders": "",
+        "Follow Ansor AI on Instagram (@ansor_ai.uz)": "",
+        "Подписаться на Ansor AI в Instagram (@ansor_ai.uz)": "",
+        "https://www.instagram.com/ansor_ai.uz/": "",
         "Haqiqiy Korzinka supermarketining 3D nusxasi. Demo.": "Havas do‘konining 3D modeli. Demo.",
         "Копия настоящего супермаркета Korzinka в 3D. Демо.": "3D-модель магазина Havas. Демо.",
         "Abduhamid_Mannonov": "", "Abduhakimovabdulhay": "",
         "KomiljonovRaximjon": "", "raximjondev": "",
     }
     if text.startswith("data:image/webp;base64,"):
-        return "brand/codify.png"
+        return ""
     if text.startswith("data:"):
         return text
     if "let along = in.uv.y" in text:
@@ -455,7 +455,7 @@ jM=class {
     state(){this.el.hidden=this.ui.failed||this.ui.app.state!=="loading"}
     go(){this.ui.app.enter()}
 }''')
-    source = replace_block(source, 'var Wj=`data:image/webp;base64,', '`,Gj=', 'var Wj=`codify.uz')
+    source = replace_block(source, 'var Wj=`data:image/webp;base64,', '`,Gj=', 'var Wj=`')
     source = replace_once(source, '$(r(6874,6621),{src:Wj,width:300,height:239,alt:r(1412,1062),draggable:r(7381,4456)})', 'Wj')
     # Spawn only once the renderer, shelf inventory and input are ready.
     source = replace_once(source, 'this[p(14436,11235)](p(-4538,1630))', 'this.enter()')
@@ -485,11 +485,14 @@ def build():
     source = SOURCE.read_text(encoding="utf-8")
     source = update_strings(source)
     source = replace_block(source, '<link rel="icon"', '<style>', '<link rel="icon" href="brand/havas.svg">\n')
-    source = replace_once(source, 'Instagramda Ansor AI ga obuna boʻlish (@ansor_ai.uz)', 'Codify.uz saytiga o‘tish')
     source = replace_once(source, 'A 3D copy of a real Korzinka supermarket. Demo.', 'A 3D model of a Havas store. Demo.')
     source = replace_once(source, '365 kun|iz korzinki|из корзинки|korzinka', '365 kun|havas')
-    source = replace_once(source, 'https://www.instagram.com/ansor_ai.uz/', 'https://codify.uz/')
+    source = replace_once(source, 'Instagramda Ansor AI ga obuna boʻlish (@ansor_ai.uz)', '')
     source = direct_entry(source)
+    # Drop the maker link from the title bar.
+    source, count = re.subn(r'\$\(`a`,\{[^{}]*?instagram\.com/ansor_ai[^{}]*\},Wj\)', '$(`span`,{hidden:!0})', source)
+    if count != 1:
+        raise ValueError('maker link not found')
     source = replace_block(source, 'function N3(e,t,n,r,i,a)', 'function F3(', logo_drawer())
     source = replace_block(source, 'function _8(e,t,n,r,i)', 'var v8=', '''
 function _8(context, x, y, size) {
@@ -628,7 +631,8 @@ function _8(context, x, y, size) {
         start = script.index('h3="#356c2d"')
         script = script[:start] + re.sub(r'\bX\(-?\d+,'+str(key)+r'\)', '"'+color+'"', script[start:])
     html = replace_once(html, '</head>', '<link rel="stylesheet" href="assistant.css">\n'
-                        '<script type="module" src="assistant.mjs"></script>\n</head>')
+                        '<script type="module" src="assistant.mjs"></script>\n'
+                        '<script type="module" src="lite.mjs"></script>\n</head>')
     script = self_service(fit_store(script))
     page = html + '<script type="module" id="store">' + script
     if re.search(r"korzink|ansor_ai|Ansor AI|корзинк", page, re.I):

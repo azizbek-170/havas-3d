@@ -51,7 +51,7 @@ function install(app){
   function listeningHint(){
     status.textContent=manual.checked?"Tinglayapman… 45 soniya ichida «Tugatish»ni bosing.":"Tinglayapman… Ro‘yxatni ayting.";
   }
-  let controller,finish,timer,sound=true,stage="",command,spoken=false;
+  let controller,finish,sound=true,stage="",command,spoken=false;
   const shopper=new Shopper(app,progress,complete);
   function mode(state){
     stage=state;box.dataset.mode=state;box.hidden=!state||!app.walking;
@@ -61,7 +61,6 @@ function install(app){
     document.body.classList.toggle("hv-busy",!!state);
   }
   function hush(){
-    clearTimeout(timer);
     if(controller)app.audio.setVolume(app.settings.volume);
     controller?.abort();controller=null;finish=null;
     level.hidden=true;
@@ -85,7 +84,6 @@ function install(app){
     }
   }
   function refresh(){
-    clearTimeout(timer);
     command=parse(input.value);
     summary(command.rows,$("#preview"));
     warning.textContent=command.issues.join(" · ");
@@ -94,7 +92,6 @@ function install(app){
   }
   function start(){
     if(!app.walking||controller||shopper.active||!command?.rows.length)return;
-    clearTimeout(timer);
     input.blur();mode("run");
     $("#pause").textContent="Pauza";
     say("start");
@@ -119,7 +116,7 @@ function install(app){
     if(!app.walking||shopper.active)return;
     app._input.free();app._input.release();hush();spoken=false;
     input.value="";input.readOnly=false;$("#listen").textContent="Gapirish";
-    mode("edit");status.textContent="Mahsulot nomi va miqdorini ayting yoki yozing.";refresh();
+    mode("edit");status.textContent="Ro‘yxatni ayting yoki yozing. Tugmani bosmaguningizcha yig‘ish boshlanmaydi.";refresh();
   }
   async function listen(){
     if(!app.walking)return;
@@ -159,8 +156,7 @@ function install(app){
         controller=null;finish=null;input.readOnly=false;$("#listen").textContent="Gapirish";
         mode("edit");refresh();
         if(recognized&&command.rows.length&&!command.issues.length&&!current.signal.aborted){
-          status.textContent="3 soniyadan so‘ng boshlayman. Tuzatish uchun matnni bosing.";
-          timer=setTimeout(start,3000);
+          status.textContent="Ro‘yxatni tekshiring va «Yig‘ishni boshlash»ni bosing.";
         }
       }
     }

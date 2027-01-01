@@ -32,6 +32,9 @@ if any(marker in bundle for marker in [b"tts-worker", b"/tts/", b"sourceMappingU
     raise ValueError("Unexpected code in browser bundle")
 tmp = archive.with_suffix(".zip.tmp")
 extra = {"assistant.mjs":bundle}
+# The light store imports these two modules and speech.mjs resolves files beside itself.
+for name in ("lite.mjs", "lite-scene.mjs", "order.mjs", "speech.mjs"):
+    extra[name] = (site / name).read_bytes()
 if pages:
     model = "speech/stt/stt.tzf"
     worker = "speech/stt/recognizer.js"
