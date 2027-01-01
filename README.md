@@ -1,12 +1,14 @@
 # Havas 3D
 
-[Jonli demo](https://w0w.uz/).
+> **Norasmiy o‘quv demosi.** Loyiha Havas kompaniyasiga aloqador emas. Brend nomi va logotipi uning egasiga tegishli.
+
+Asos: [xamidjonovk/havas-3d](https://github.com/xamidjonovk/havas-3d).
 
 Havas brendi bilan tayyorlangan virtual do‘kon demosi. Yuklanishi bilan do‘kon avtomatik ochiladi. Tilni «Yordam va sozlamalar» bo‘limida yoki `L` tugmasi bilan almashtiring.
 
 ## Ishga tushirish
 
-1. [ZIP faylni yuklab olib](https://github.com/xamidjonovk/havas-3d/archive/refs/heads/main.zip), arxivni oching yoki `git clone https://github.com/xamidjonovk/havas-3d.git` buyrug‘ini ishlating.
+1. [ZIP faylni yuklab olib](https://github.com/azizbek-170/havas-3d/archive/refs/heads/main.zip), arxivni oching yoki `git clone https://github.com/azizbek-170/havas-3d.git` buyrug‘ini ishlating.
 2. Python 3.10 yoki yangirog‘ini o‘rnating. Windows’da loyiha papkasidagi `start.cmd` faylini ishga tushiring yoki terminalda `py -3 tools/serve.py` yozing. macOS va Linux’da loyiha papkasidan `python3 tools/serve.py` buyrug‘ini bajaring.
 3. Chrome yoki Edge’da [mahalliy do‘konni](http://127.0.0.1:8765/) oching. 3D sahna uchun WebGPU va apparat tezlashuvi kerak. Mikrofon orqali xarid qilmoqchi bo‘lsangiz, brauzerda mikrofonga ruxsat bering.
 
@@ -51,7 +53,7 @@ Nutqni tanish uchun TinyASR brauzerda ishlaydi. Litsenziya `speech/LICENSE-tinya
 
 ## Sayt uchun paket
 
-Cloudflare Pages uchun [tayyor paketni GitHub Releases’dan](https://github.com/xamidjonovk/havas-3d/releases/latest) olib, o‘z Pages loyihangizga Direct Upload orqali yuklang. Paket nutq modelini 25 MiB dan kichik qismlarga bo‘ladi va brauzerda ularni qayta yig‘adi.
+Cloudflare Pages uchun paketni quyidagicha yig‘ib, o‘z Pages loyihangizga Direct Upload orqali yuklang. Paket nutq modelini 25 MiB dan kichik qismlarga bo‘ladi va brauzerda ularni qayta yig‘adi.
 
 Paketni o‘zingiz yig‘ish uchun Python 3.10+ va Node.js 22+ bilan loyiha ildizida quyidagilarni bajaring. macOS va Linux’da `python` o‘rniga `python3`, Windows’da kerak bo‘lsa `py -3` yozing.
 
